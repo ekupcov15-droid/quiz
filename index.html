@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Семейный квиз</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="screen-picker" class="screen">
+  <div class="card center">
+    <h1>Семейный квиз</h1>
+    <p class="muted">Выбери роль</p>
+    <div class="role-buttons">
+      <a href="?role=host" class="btn btn-primary">Ведущий</a>
+      <a href="?role=player" class="btn">Игрок</a>
+      <a href="?role=spectator" class="btn">Экран зрителя</a>
+    </div>
+  </div>
+</div>
+
+<div id="screen-join" class="screen">
+  <div class="card center">
+    <h1>Как тебя зовут?</h1>
+    <input id="player-name" type="text" maxlength="20" placeholder="Имя" autocomplete="off">
+    <button id="btn-join" class="btn btn-primary btn-lg">Войти</button>
+    <p class="muted" id="join-status"></p>
+  </div>
+</div>
+
+<div id="screen-host" class="screen">
+  <header class="topbar">
+    <div><span class="badge badge-host">Ведущий</span></div>
+    <div class="topbar-actions">
+      <button id="host-btn-leaderboard" class="btn btn-sm">Рейтинг</button>
+      <button id="host-btn-board" class="btn btn-sm">К доске</button>
+    </div>
+  </header>
+  <main id="host-main" class="main"></main>
+</div>
+
+<div id="screen-player" class="screen">
+  <header class="topbar">
+    <div>
+      <span class="badge badge-player">Игрок</span>
+      <span id="player-name-display" class="player-name-display"></span>
+    </div>
+    <div class="score-pill" id="player-score-pill">0</div>
+  </header>
+  <main id="player-main" class="main"></main>
+</div>
+
+<div id="screen-spectator" class="screen">
+  <header class="topbar">
+    <div><span class="badge">Экран зрителя</span></div>
+  </header>
+  <main id="spectator-main" class="main"></main>
+</div>
+
+<script type="module" src="app.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>
