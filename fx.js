@@ -92,3 +92,17 @@ function snow() {
 }
 snow()
 })()
+
+// если игра не подключилась, говорим об этом вместо пустого экрана
+setTimeout(() => {
+  if (document.querySelector('.screen.active')) return
+  const box = document.createElement('div')
+  box.id = 'no-connection'
+  box.className = 'card center'
+  box.style.margin = '30vh 16px 0'
+  box.textContent = 'Нет связи с игрой. Попробуйте другую сеть (Wi-Fi или мобильный интернет), включите или выключите VPN и обновите страницу.'
+  document.body.prepend(box)
+  const timer = setInterval(() => {
+    if (document.querySelector('.screen.active')) { box.remove(); clearInterval(timer) }
+  }, 500)
+}, 8000)
